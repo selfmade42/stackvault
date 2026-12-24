@@ -16,7 +16,7 @@
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "StackVault — Obsidian Digital Product System",
-    "description": "StackVault Core is a step-by-step Obsidian vault system for building and selling a digital product: 4 modules, 33 written lessons, 32 copy-and-paste AI prompts, 5 reusable templates plus a niche workbook, 56 files in total. It unzips and opens free in Obsidian on Mac, Windows, or Linux and requires 0 community plugins. One-time purchase with a 14-day unconditional refund.",
+    "description": "StackVault is a step-by-step Obsidian vault system for building and selling a digital product: 4 modules, 33 written lessons, 32 copy-and-paste AI prompts, 5 reusable templates plus a niche workbook, 56 files in total. It unzips and opens free in Obsidian on Mac, Windows, or Linux and requires 0 community plugins. One-time purchase with a 14-day unconditional refund.",
     "brand": { "@type": "Brand", "name": "StackVault" },
     "url": "https://selfmade42.github.io/stackvault/",
     "offers": {
@@ -1245,6 +1245,18 @@
       .pricing-card { padding: 24px 18px; }
     }
 
+    /* CRO: hide the mockup file-tree list on mobile so headline, value prop and buy CTA dominate */
+    @media (max-width: 768px) {
+      .obs-sidebar { display: none; }
+      .depth-mid { margin-top: 8px; }
+      /* Compact the mockup on mobile: drop the metadata frontmatter block and tighten spacing */
+      .obs-frontmatter { display: none; }
+      .obs-editor { padding: 12px 14px 14px; gap: 8px; }
+      .obs-breadcrumb { flex-wrap: wrap; row-gap: 2px; }
+      .vault-stage-wrap { padding-bottom: 14px; }
+    }
+    .maker-note { margin-top: 10px; }
+
     /* Full prefers-reduced-motion support */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1358,19 +1370,20 @@
               <div class="price-amount">$22 USD</div>
               <div class="price-meta">
                 <strong>One-time payment · No subscription</strong><br />
-                Instant thank-you download + automatic ZIP email · 14-day refund
+                Instant ZIP download + automatic email · <strong>14-day unconditional refund, no hoops</strong>
               </div>
             </div>
 
             <a class="btn-primary js-stripe-core" href="https://buy.stripe.com/8x26oI7webx6aDdarL5c401">Get StackVault Now — $22 →</a>
             <p class="wallet-note">
-              Secure Stripe checkout · Card, Link, Apple Pay or Google Pay. Wallet not showing? Card checkout works right here.
+              Secure Stripe checkout · Instant ZIP download · 14-day unconditional refund
             </p>
             <ul class="hero-checks">
               <li><span class="chk" aria-hidden="true">✓</span> No face or voice needed</li>
               <li><span class="chk" aria-hidden="true">✓</span> Opens free in Obsidian</li>
               <li><span class="chk" aria-hidden="true">✓</span> 0 community plugins</li>
             </ul>
+            <p class="wallet-note maker-note">Built by Marcus. Questions before you buy? Email <a data-support-link href="mailto:sorrelmoonbeam15@mail.grokbot.com">sorrelmoonbeam15@mail.grokbot.com</a>.</p>
           </div>
 
           <!-- Depth Layer 2 (MID): ONE REAL SUBJECT on a grounded architectural stage -->
@@ -1385,7 +1398,7 @@
 
                 <div class="obs-workspace">
                   <nav class="obs-sidebar" aria-label="Vault file explorer">
-                    <div class="obs-sidebar-label">Files · 56 notes</div>
+                    <div class="obs-sidebar-label">Files · 50 Markdown notes (56 files)</div>
                     <div class="obs-tree">
                       <button type="button" class="obs-file-btn" data-vault-tab="cmd" aria-pressed="true">
                         <span class="obs-file-icon" aria-hidden="true">▸</span> The-Command-Center.md
@@ -1429,7 +1442,7 @@
                 <!-- Trick 8: Signature Obsidian status bar -->
                 <div class="obs-statusbar">
                   <span><span class="kbd">⌘O</span> Click any file or <code class="inline-code">[[wikilink]]</code> to inspect</span>
-                  <span>56 files · 0 plugins · Mac &amp; Windows</span>
+                  <span>56 files · 0 plugins · Mac, Windows &amp; Linux</span>
                 </div>
               </div>
 
@@ -1585,31 +1598,6 @@
         </div>
       </section>
 
-      <!-- STRAIGHT ANSWERS BEFORE YOU SPEND $22 -->
-      <section class="section section-connector" aria-labelledby="answers-heading">
-        <div class="container">
-          <div class="reveal">
-            <p class="section-kicker">NO HYPE · VERIFIED FACTS</p>
-            <h2 class="section-title" id="answers-heading">Straight answers before you spend $22.</h2>
-          </div>
-
-          <div class="answers-box lit-panel reveal" style="--d: 60ms;">
-            <div class="answer-item">
-              <h3>Not an MLM or "course about courses"</h3>
-              <p>You build an Obsidian vault on your own topic (study systems, finance, job search, fitness, ops). Zero recruiting, zero resale hype, zero fake income claims, and an unconditional 14-day refund.</p>
-            </div>
-            <div class="answer-item">
-              <h3>Obsidian is free — why pay $22?</h3>
-              <p>You're not paying for Obsidian. You're paying for the ordered roadmap, ready-to-use vault structure, 32 AI prompts, 5 templates, and weeks of setup time saved.</p>
-            </div>
-            <div class="answer-item">
-              <h3>Zero plugin rabbit holes</h3>
-              <p>Built in linear module order with an unzip-and-open quick-start (<code class="inline-code">The-Command-Center.md</code>) so you spend your time shipping a product, not tweaking themes.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- PRICING -->
       <section class="section section-connector" id="pricing" aria-labelledby="pricing-heading">
         <div class="container">
@@ -1623,9 +1611,9 @@
 
           <div class="pricing-wrap reveal" style="--d: 80ms;">
             <div class="pricing-card">
-              <div class="pricing-tag">Core System · Complete Vault</div>
+              <div class="pricing-tag">Complete Vault · One-Time Purchase</div>
               <div class="pricing-head">
-                <h3>StackVault Core</h3>
+                <h3>StackVault</h3>
                 <div class="pricing-price">$22 <span>USD · one-time</span></div>
               </div>
               <p class="pricing-desc">
@@ -1641,7 +1629,7 @@
                 <li><span class="tick" aria-hidden="true">✓</span> <span>Faceless Reels, TikTok cross-posting &amp; <code class="inline-code">STACK</code> DM playbook</span></li>
               </ul>
 
-              <a class="btn-primary js-stripe-core" href="https://buy.stripe.com/8x26oI7webx6aDdarL5c401" style="max-width:none;">Get StackVault Core — $22 →</a>
+              <a class="btn-primary js-stripe-core" href="https://buy.stripe.com/8x26oI7webx6aDdarL5c401" style="max-width:none;">Get StackVault — $22 →</a>
               <p class="wallet-note" style="margin-bottom:0;text-align:center;max-width:none;">
                 Instant download on your confirmation page + automatic ZIP email within 5–15 minutes.
               </p>
@@ -1688,6 +1676,12 @@
               </div>
             </details>
             <details class="faq-item lit-panel">
+              <summary>What's actually inside the ZIP?</summary>
+              <div class="faq-body">
+                56 files in total: 50 Markdown notes (The-Command-Center, Start Here, 4 modules with 33 written lessons — Discover 1.1–1.6, Build 2.1–2.8, Sell 3.1–3.9, Market 4.0–4.9), the Claude Playbook with 32 copy-paste AI prompts, 5 templates, the Module 1 Niche &amp; Offer Workbook, a resource library, a map of content, and Devon's fictional worked example, plus <code class="inline-code">OPEN-ME.txt</code> and 5 core Obsidian settings files. 0 community plugins.
+              </div>
+            </details>
+            <details class="faq-item lit-panel">
               <summary>Do I ever have to show my face or use my voice?</summary>
               <div class="faq-body">
                 No. Module 4 is built specifically for faceless screen-recorded clips and short text hooks across Instagram Reels and TikTok.
@@ -1725,6 +1719,7 @@
               Open StackVault today, work through Module 1 for 30 minutes, and leave with your clear offer and first faceless hook.
             </p>
             <a class="btn-primary js-stripe-core" href="https://buy.stripe.com/8x26oI7webx6aDdarL5c401">Get Instant Access to StackVault — $22 →</a>
+            <p class="wallet-note" style="text-align:center;margin-left:auto;margin-right:auto;margin-top:12px;">14-day unconditional refund, no hoops — email us for a full refund, no forms.</p>
           </div>
         </div>
       </section>
@@ -1741,8 +1736,8 @@
   <!-- Smart Mobile Sticky CTA Bar -->
   <div class="sticky-mobile" id="stickyMobile" aria-label="Quick checkout bar">
     <div class="sticky-info">
-      <span class="sticky-title">StackVault Core</span>
-      <span class="sticky-sub">$22 one-time · 14-day guarantee</span>
+      <span class="sticky-title">StackVault</span>
+      <span class="sticky-sub">$22 one-time · 14-day unconditional refund, no hoops</span>
     </div>
     <a class="sticky-btn js-stripe-core" href="https://buy.stripe.com/8x26oI7webx6aDdarL5c401">Get StackVault — $22 →</a>
   </div>
