@@ -1,0 +1,29 @@
+name: restore-binary-zip
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_upload/**"
+      - ".github/workflows/restore-binary-zip.yml"
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode buyer ZIP
+        run: |
+          mkdir -p dl/sv-a750fde092d8ebcb
+          base64 -d _upload/StackVault-System-v1.0.zip.b64 > dl/sv-a750fde092d8ebcb/StackVault-System-v1.0.zip
+          unzip -t dl/sv-a750fde092d8ebcb/StackVault-System-v1.0.zip
+          sha256sum dl/sv-a750fde092d8ebcb/StackVault-System-v1.0.zip
+          stat -c '%s bytes' dl/sv-a750fde092d8ebcb/StackVault-System-v1.0.zip
+      - name: Commit exact binary
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dl/sv-a750fde092d8ebcb/StackVault-System-v1.0.zip
+          git diff --cached --quiet && exit 0
+          git commit -m "Restore exact binary StackVault buyer ZIP"
+          git push
