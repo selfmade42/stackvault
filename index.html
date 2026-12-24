@@ -671,6 +671,9 @@
       padding: 76px 0;
       position: relative;
     }
+    /* Keep anchor targets (#roadmap, #sales-path, #pricing, #faq, #main-content) clear of the sticky topbar */
+    [id] { scroll-margin-top: 76px; }
+
     .section-connector {
       position: relative;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -1783,6 +1786,9 @@
       const src = fvNormUtm(params.get("utm_source"), "direct");
       const med = fvNormUtm(params.get("utm_medium"), "web");
       const srcKey = String(params.get("utm_source") || "").trim().toLowerCase();
+      // If utm_source already carries a full canonical ref (e.g. utm_source=ig_dm, tt_dm, tt_bio,
+      // yt_shorts, pin_post), use it as-is instead of appending utm_medium again (ig_dm + dm -> ig_dm_dm).
+      if (/^(ig|tt)_(dm|bio)$/.test(srcKey) || srcKey === "yt_shorts" || srcKey === "pin_post" || srcKey === "direct_web") return srcKey;
       if (srcKey === "yt" || srcKey === "youtube") return "yt_shorts";
       if (srcKey === "pin" || srcKey === "pinterest") return "pin_post";
       return (src + "_" + med).slice(0, 120) || "direct_web";

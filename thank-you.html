@@ -240,6 +240,7 @@
           var s = norm(q.get("utm_source"), "direct");
           var m = norm(q.get("utm_medium"), "web");
           var sk = String(q.get("utm_source") || "").trim().toLowerCase();
+          if (/^(ig|tt)_(dm|bio)$/.test(sk) || sk === "yt_shorts" || sk === "pin_post" || sk === "direct_web") return sk;
           if (sk === "yt" || sk === "youtube") return "yt_shorts";
           if (sk === "pin" || sk === "pinterest") return "pin_post";
           return (s + "_" + m).slice(0, 120);
