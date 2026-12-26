@@ -1,0 +1,39 @@
+name: restore-logo
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_upload/**"
+      - ".github/workflows/restore-logo.yml"
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode logo PNG
+        run: |
+          mkdir -p assets
+          base64 -d _upload/vault-systems-logo.png.b64 > assets/vault-systems-logo.png
+          sha256sum assets/vault-systems-logo.png
+          stat -c '%s bytes' assets/vault-systems-logo.png
+          python3 - << 'PY'
+          from pathlib import Path
+          data = Path("assets/vault-systems-logo.png").read_bytes()
+          assert data[:8] == b"\x89PNG\r\n\x1a\n", "not a png"
+          import hashlib
+          h = hashlib.sha256(data).hexdigest()
+          assert h == "19c1eee700d053e4633c2cdde033fe5b759ed919f4427bf0e321bc434fa93351", h
+          assert len(data) == 13640, len(data)
+          print("PNG_OK", h, len(data))
+          PY
+      - name: Commit exact binary and remove upload artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r --ignore-unmatch _upload .github/workflows/restore-logo.yml
+          git add assets/vault-systems-logo.png
+          git diff --cached --quiet && exit 0
+          git commit -m "Add Vault Systems checkout wordmark and remove temporary upload artifacts"
+          git push
