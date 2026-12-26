@@ -1,0 +1,24 @@
+name: Decode Binary Release Assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_tmp/**"
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode PNG and ZIP byte-exact
+        run: |
+          mkdir -p assets dl/sv-a750fde092d8ebcb
+          base64 -d _tmp/stackvault-cover.png.b64 > assets/stackvault-cover.png
+          base64 -d _tmp/StackVault-System-v1.0.zip.b64 > dl/sv-a750fde092d8ebcb/StackVault-System-v1.0.zip
+          rm -rf _tmp
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Release decoded StackVault cover PNG and v1.0 ZIP"
+          git push

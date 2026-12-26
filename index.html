@@ -1254,6 +1254,7 @@
       .obs-editor { padding: 12px 14px 14px; gap: 8px; }
       .obs-breadcrumb { flex-wrap: wrap; row-gap: 2px; }
       .vault-stage-wrap { padding-bottom: 14px; }
+      body.has-mobile-sticky .nav-cta { opacity: 0; pointer-events: none; visibility: hidden; }
     }
     .maker-note { margin-top: 10px; }
 
@@ -1404,19 +1405,19 @@
                         <span class="obs-file-icon" aria-hidden="true">▸</span> The-Command-Center.md
                       </button>
                       <button type="button" class="obs-file-btn" data-vault-tab="m1" aria-pressed="false">
-                        <span class="obs-file-icon" aria-hidden="true">▸</span> 01-Discover / 1.5 Offer
+                        <span class="obs-file-icon" aria-hidden="true">▸</span> 01-Module-1-Discover / 1.5
                       </button>
                       <button type="button" class="obs-file-btn" data-vault-tab="m2" aria-pressed="false">
-                        <span class="obs-file-icon" aria-hidden="true">▸</span> 02-Build / 2.1 Setup
+                        <span class="obs-file-icon" aria-hidden="true">▸</span> 02-Module-2-Build / 2.1
                       </button>
                       <button type="button" class="obs-file-btn" data-vault-tab="m3" aria-pressed="false">
-                        <span class="obs-file-icon" aria-hidden="true">▸</span> 03-Sell / 3.4 Checkout
+                        <span class="obs-file-icon" aria-hidden="true">▸</span> 03-Module-3-Sell / 3.4
                       </button>
                       <button type="button" class="obs-file-btn" data-vault-tab="m4" aria-pressed="false">
-                        <span class="obs-file-icon" aria-hidden="true">▸</span> 04-Market / 4.0 System
+                        <span class="obs-file-icon" aria-hidden="true">▸</span> 04-Module-4-Market / 4.0
                       </button>
-                      <button type="button" class="obs-file-btn" data-vault-tab="devon" aria-pressed="false">
-                        <span class="obs-file-icon" aria-hidden="true">▸</span> Devon (Fictional Example)
+                      <button type="button" class="obs-file-btn" data-vault-tab="pb" aria-pressed="false">
+                        <span class="obs-file-icon" aria-hidden="true">▸</span> Claude-playbook / Claude Playbook.md
                       </button>
                     </div>
                   </nav>
@@ -1428,12 +1429,12 @@
                     </div>
                     <div class="obs-frontmatter" id="vaultFrontmatter">
                       <span class="fm-key">---</span><br />
-                      <span class="fm-key">type:</span> command-center · <span class="fm-key">plugins:</span> none required<br />
+                      <span class="fm-key">type:</span> command-center<br />
                       <span class="fm-key">---</span>
                     </div>
                     <h2 class="obs-note-title" id="vaultTitle">StackVault — Command Center</h2>
                     <p class="obs-note-body" id="vaultDesc">
-                      Your home page for the roadmap. Unzip the folder, click Open folder as vault in free Obsidian, and follow the modules in order.
+                      Your home page for the roadmap. Start below, follow the modules in order and return here whenever you need to find your place.
                     </p>
                     <ul class="obs-note-list" id="vaultList"></ul>
                   </div>
@@ -1441,7 +1442,7 @@
 
                 <!-- Trick 8: Signature Obsidian status bar -->
                 <div class="obs-statusbar">
-                  <span><span class="kbd">⌘O</span> Click any file or <code class="inline-code">[[wikilink]]</code> to inspect</span>
+                  <span><span class="kbd">Cmd/Ctrl</span> Click any file or <code class="inline-code">[[wikilink]]</code> to inspect</span>
                   <span>56 files · 0 plugins · Mac, Windows &amp; Linux</span>
                 </div>
               </div>
@@ -1666,7 +1667,7 @@
             <details class="faq-item lit-panel">
               <summary>Obsidian is free — why pay $22?</summary>
               <div class="faq-body">
-                Obsidian is a blank tool. You're paying $22 for the ordered step-by-step path, the pre-built vault architecture, 32 tested AI prompts, 5 templates, and the exact Stripe + faceless IG/TikTok launch sequence—saving you weeks of piecing together scattered tutorials.
+                Obsidian is a blank tool. You're paying $22 for the ordered step-by-step path, the pre-built vault architecture, 32 copy-paste AI prompts inside <code class="inline-code">Claude Playbook.md</code> (from Prompt 1: Niche Finder and Prompt 2: Vault Architect through Prompt 24: Complete HTML Sales Page and Prompt 30: Product Delivery Email), 5 templates, and the exact Stripe + faceless IG/TikTok launch sequence—saving you weeks of piecing together scattered tutorials.
               </div>
             </details>
             <details class="faq-item lit-panel">
@@ -1678,7 +1679,7 @@
             <details class="faq-item lit-panel">
               <summary>What's actually inside the ZIP?</summary>
               <div class="faq-body">
-                56 files in total: 50 Markdown notes (The-Command-Center, Start Here, 4 modules with 33 written lessons — Discover 1.1–1.6, Build 2.1–2.8, Sell 3.1–3.9, Market 4.0–4.9), the Claude Playbook with 32 copy-paste AI prompts, 5 templates, the Module 1 Niche &amp; Offer Workbook, a resource library, a map of content, and Devon's fictional worked example, plus <code class="inline-code">OPEN-ME.txt</code> and 5 core Obsidian settings files. 0 community plugins.
+                56 files in total: 50 Markdown notes (The-Command-Center, Start Here, 4 modules with 33 written lessons — Discover 1.1–1.6, Build 2.1–2.8, Sell 3.1–3.9, Market 4.0–4.9), the Claude Playbook with 32 copy-paste AI prompts, 5 templates, the Module 1 Niche &amp; Offer Workbook, a resource library, and a map of content (with Devon's fictional revision-planner walkthrough woven through the lessons), plus <code class="inline-code">OPEN-ME.txt</code> and 5 core Obsidian settings files. 0 community plugins.
               </div>
             </details>
             <details class="faq-item lit-panel">
@@ -1806,74 +1807,74 @@
       cmd: {
         path: "StackVault-Obsidian-Vault / The-Command-Center.md",
         tag: "type: command-center",
-        fm: "type: command-center · plugins: none required",
+        fm: "type: command-center",
         title: "StackVault — Command Center",
-        desc: "Your home page for the roadmap. Unzip the folder, click Open folder as vault in free Obsidian, and follow the modules in order.",
+        desc: "Your home page for the roadmap. Start below, follow the modules in order and return here whenever you need to find your place.",
         items: [
-          { text: "1. Read ", link: "m1", label: "[[01-Discover / 1.5 — Define Your Problem and Offer]]", after: " to lock your niche & one-sentence offer." },
-          { text: "2. Open ", link: "m2", label: "[[02-Build / 2.1 — Set Up Your Product Vault]]", after: " to build your customer vault in Obsidian." },
-          { text: "3. Connect ", link: "m3", label: "[[03-Sell / 3.4 — Set Up Your Checkout and Download]]", after: " for Stripe + automatic ZIP delivery." },
-          { text: "4. Launch ", link: "m4", label: "[[04-Market / 4.0 — How the Faceless System Runs]]", after: " across IG Reels & TikTok." }
+          { text: "1. [[Before You Start, Read This|Read a personal note before you begin.]] (in 00-Start-Here/)", link: null },
+          { text: "2. [[Start-Here|Learn how to use The Vault.]] (in 00-Start-Here/)", link: null },
+          { text: "3. ", link: "m1", label: "[[01-Module-1-Discover / 1.5 — Define Your Problem and Offer]]", after: " — Begin Module 1 — Discover." },
+          { text: "Optional Tools: ", link: "pb", label: "[[Claude-playbook / Claude Playbook.md]]", after: " (32 copy-paste AI prompts) · 06-Templates/ (5 templates)." }
         ]
       },
       m1: {
         path: "01-Module-1-Discover / 1.5 — Define Your Problem and Offer.md",
-        tag: "tags: [lesson, module-1]",
+        tag: "tags: [lesson, module-1, research]",
         fm: "type: lesson · tags: [lesson, module-1, research]",
         title: "1.5 — Define Your Problem and Offer",
-        desc: "Your result: a clear first offer with focused contents, a starting price, and realistic limits—before you spend weeks building.",
+        desc: "Your result: a clear first offer with focused contents, a starting price and realistic limits.",
         items: [
           { text: "Template: A [TYPE OF PRODUCT] for [SPECIFIC AUDIENCE] that helps them [CONCRETE TASK OR RESULT].", link: null },
-          { text: "Worked example inside: ", link: "devon", label: "[[Devon — Revision-Plan-Vault]]", after: " (fictional first-year student planner)." },
-          { text: "Next step: validate a small sample in Lesson 1.6, then jump to ", link: "m2", label: "[[2.1 — Set Up Your Product Vault]]", after: "." }
+          { text: "Fictional example in lesson (Devon): First-year students struggle to create a realistic revision plan and adjust it when tasks take longer than expected.", link: null },
+          { text: "Next module: ", link: "m2", label: "[[02-Module-2-Build / 2.1 — Set Up Your Product Vault.md]]", after: "." }
         ]
       },
       m2: {
         path: "02-Module-2-Build / 2.1 — Set Up Your Product Vault.md",
-        tag: "tags: [lesson, module-2]",
+        tag: "tags: [lesson, module-2, build]",
         fm: "type: lesson · tags: [lesson, module-2, build]",
         title: "2.1 — Set Up Your Product Vault",
-        desc: "Your product lives in a separate Obsidian vault so buyers receive a clean workspace—never your research notes or StackVault lessons.",
+        desc: "Your result: a separate product vault you can open, with a working practice note.",
         items: [
-          { text: "Bring your validated offer from Module-1-Workbook.md—no second niche exercise.", link: null },
-          { text: "Includes 5 reusable templates in 06-Templates/ (Action Tracker, Reel Script, Vault Builder, Lesson Notes, Progress Journal).", link: null },
-          { text: "When tested in 2.7, package your ZIP and open ", link: "m3", label: "[[3.4 — Set Up Your Checkout and Download]]", after: "." }
+          { text: "Bring the offer and feedback from [[Module-1-Workbook]]. You do not need another niche exercise.", link: null },
+          { text: "5 reusable templates in 06-Templates/: Action-Tracker, Lesson-Notes, Progress-Journal, Reel-Script, and Vault-Builder.", link: null },
+          { text: "Next module: ", link: "m3", label: "[[03-Module-3-Sell / 3.4 — Set Up Your Checkout and Download.md]]", after: "." }
         ]
       },
       m3: {
         path: "03-Module-3-Sell / 3.4 — Set Up Your Checkout and Download.md",
-        tag: "tags: [lesson, module-3]",
+        tag: "tags: [lesson, module-3, sell]",
         fm: "type: lesson · tags: [lesson, module-3, sell]",
         title: "3.4 — Set Up Your Checkout and Download",
-        desc: "Your result: a live Stripe checkout connected to your sales page with instant thank-you page download and automatic email delivery.",
+        desc: "Your result: your checkout is created and connected to your sales page.",
         items: [
-          { text: "Stripe + Zapier route: test your live checkout end-to-end with a 100% discount code in Lesson 3.7.", link: null },
-          { text: "Includes sales page, thank-you page, and customer ZIP prep (Lessons 3.2–3.8).", link: null },
-          { text: "Once live, switch to ", link: "m4", label: "[[4.0 — How the Faceless System Runs End-to-End]]", after: "." }
+          { text: "Stripe + Zapier route: create your live checkout here, connect delivery in lesson 3.6 and test it with a 100% discount code in lesson 3.7.", link: null },
+          { text: "Gumroad (or Whop) route also included — both setups use your own sales page.", link: null },
+          { text: "Next module: ", link: "m4", label: "[[04-Module-4-Market / 4.0 — How the Faceless System Runs End-to-End.md]]", after: "." }
         ]
       },
       m4: {
         path: "04-Module-4-Market / 4.0 — How the Faceless System Runs End-to-End.md",
-        tag: "tags: [lesson, module-4]",
+        tag: "tags: [lesson, module-4, market]",
         fm: "type: lesson · tags: [lesson, module-4, market]",
         title: "4.0 — How the Faceless System Runs End-to-End",
-        desc: "Clean, calm screen recordings of your Obsidian vault + sharp text hooks → keyword DM → sales page → Stripe → auto ZIP.",
+        desc: "Your result: you see the exact faceless Instagram → DM → sales page → Stripe checkout → automatic product email flow before you post your first Reel.",
         items: [
-          { text: "Batch-film enough 9-second vault screen clips for weeks of Reels and TikToks in about an hour.", link: null },
-          { text: "Start with 5 tested text hooks and turn keyword comments (like STACK) into DMs (Lesson 4.5).", link: null },
-          { text: "Return anytime to ", link: "cmd", label: "[[The-Command-Center]]", after: " to track your progress." }
+          { text: "One visual rule: no face, no voice. Clean screen recordings of your Obsidian vault + sharp text hooks.", link: null },
+          { text: "Cross-post watermark-free clips natively to TikTok (Lesson 4.9 — Cross-Posting & Converting on TikTok).", link: null },
+          { text: "Return to ", link: "cmd", label: "[[The-Command-Center.md]]", after: " or inspect ", link2: "pb", label2: "[[Claude Playbook.md]]", after2: "." }
         ]
       },
-      devon: {
-        path: "Worked Example (Fictional) / Revision-Plan-Vault",
-        tag: "example: fictional",
-        fm: "creator: Devon (fictional) · vault: Revision-Plan-Vault",
-        title: "Devon's Fictional Teaching Example",
-        desc: "Throughout Modules 1–4, Devon builds a fictional revision-planning Obsidian vault for first-year students so you see every prompt and decision in action.",
+      pb: {
+        path: "Claude-playbook / Claude Playbook.md",
+        tag: "32 copy-paste prompts",
+        fm: "file: Claude Playbook.md · works with: Claude or ChatGPT",
+        title: "Claude Playbook — 32 Copy-Paste AI Prompts",
+        desc: "The central collection of AI prompts used in this roadmap. The prompts embedded in lessons come directly from this note, so there is only one maintained version.",
         items: [
-          { text: "Problem: First-year students struggle to build a realistic revision plan and adjust when tasks run long.", link: null },
-          { text: "Zero fake income claims—Devon is explicitly a fictional teaching example so you model the structure on your own topic.", link: null },
-          { text: "Back to ", link: "cmd", label: "[[The-Command-Center]]", after: " or inspect ", link2: "m1", label2: "[[1.5 — Define Your Problem and Offer]]", after2: "." }
+          { text: "Stage 1–2: Prompt 1: Niche Finder · Prompt 2: Vault Architect · Prompt 4: Lesson Writer · Prompt 6: Template Generator.", link: null },
+          { text: "Stage 3–4: Prompt 8: Sales Page Copywriter · Prompt 10: Content Machine · Prompt 11: DM Sequence Writer · Prompt 24: Complete HTML Sales Page · Prompt 30: Product Delivery Email.", link: null },
+          { text: "Back to ", link: "cmd", label: "[[The-Command-Center.md]]", after: " or open ", link2: "m1", label2: "[[1.5 — Define Your Problem and Offer.md]]", after2: "." }
         ]
       }
     };
@@ -1978,8 +1979,9 @@
       let heroVisible = true;
       let pricingVisible = false;
       const syncSticky = () => {
-        if (!heroVisible && !pricingVisible) stickyEl.classList.add("is-visible");
-        else stickyEl.classList.remove("is-visible");
+        const show = !heroVisible && !pricingVisible;
+        stickyEl.classList.toggle("is-visible", show);
+        document.body.classList.toggle("has-mobile-sticky", show);
       };
       const stickyObs = new IntersectionObserver((entries) => {
         entries.forEach(e => {
